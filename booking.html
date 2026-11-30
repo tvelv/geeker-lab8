@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/tailwind.css?v=cards-4"><link rel="stylesheet" href="css/custom-styles.css?v=lab7-ui">
     <link rel="stylesheet" href="css/theme.css?v=motion">
   <link rel="stylesheet" href="css/refinements.css?v=club-look">
+  <link rel="stylesheet" href="css/club-info.css?v=1">
 <link rel="stylesheet" href="css/interactions.css?v=motion">
 </head>
   <body class="bg-canvas font-body text-base leading-relaxed text-ink">
@@ -77,14 +78,12 @@
         </nav>
         <h1 class="mb-4 font-heading text-[clamp(2rem,8vw,3.25rem)] font-bold leading-tight tracking-tight text-heading md:text-[clamp(2.25rem,3.5vw,3.25rem)]">Бронювання столів</h1>
         <p class="mb-4">
-          Заплануйте ігрову зустріч у Geeker. Вкажіть бажаний час, кількість
-          гостей і контакт для підтвердження.
+          Виберіть дату, час і кількість гравців. Після заявки зв’яжемося з вами, щоб узгодити місце, тривалість і вартість.
         </p>
       </header>
       <div class="container mx-auto w-[calc(100%-2rem)] max-w-[1200px] md:w-[calc(100%-3rem)]">
         <p class="notice rounded-lg border-l-[3px] border-accent bg-raised px-6 py-4 mb-4">
-          Заявка не означає підтверджену бронь. Наявність столу та умови
-          потрібно узгодити з клубом.
+          Стіл буде заброньовано після того, як Geeker підтвердить заявку.
         </p>
       </div>
       <section class="section container py-14 md:py-20 mx-auto w-[calc(100%-2rem)] max-w-[1200px] md:w-[calc(100%-3rem)]" aria-labelledby="booking-title">
@@ -94,23 +93,29 @@
             <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
             <fieldset class="mb-8 min-w-0 rounded-2xl border border-line p-6">
               <legend class="px-2 font-bold text-heading">Ваша зустріч</legend>
-              <p class="small text-sm text-muted mb-4">* Обов’язкові поля</p>
+              <p class="small text-sm text-muted mb-4">* Обов’язкові поля. Залиште номер, за яким зручно зв’язатися з вами.</p>
               <div class="form-grid grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <label class="grid gap-2 text-sm">Дата *<input name="date" type="date" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading [color-scheme:dark]"></label><label class="grid gap-2 text-sm">Час *<input name="time" type="time" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading [color-scheme:dark]"></label><label class="grid gap-2 text-sm">Кількість гравців *<select name="players" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading [color-scheme:dark]">
+                <label class="grid gap-2 text-sm">Дата *<input name="date" type="date" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="grid gap-2 text-sm">Час за Києвом *<input name="time" type="time" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="grid gap-2 text-sm">Кількість гравців (1–12) *<select name="players" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading">
                     <option value="">Оберіть кількість</option>
-                    <option>2</option>
-                    <option>3</option>
-                    <option>4</option>
-                    <option>5</option>
-                    <option>6</option>
-                    <option>7 і більше</option>
-                  </select></label><label class="grid gap-2 text-sm">Тривалість зустрічі *<select name="duration" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading [color-scheme:dark]">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                  </select></label><label class="grid gap-2 text-sm">Тривалість зустрічі *<select name="duration" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading">
                     <option value="">Оберіть тривалість</option>
                     <option>1 година</option>
                     <option>2 години</option>
                     <option>3 години</option>
                     <option>Уточнити з клубом</option>
-                  </select></label><label class="grid gap-2 text-sm">Ваше ім’я *<input name="name" autocomplete="name" minlength="2" maxlength="70" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading [color-scheme:dark]"></label><label class="grid gap-2 text-sm">Номер телефону *<input name="phone" type="tel" autocomplete="tel" placeholder="+380 …" pattern="\+?[0-9 \(\)\-]{9,24}" maxlength="25" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading [color-scheme:dark]"></label><label class="field-full sm:col-span-2 grid gap-2 text-sm">Побажання до гри<textarea name="message" maxlength="1000" placeholder="Наприклад: шукаємо кооперативну гру для чотирьох" class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading [color-scheme:dark] min-h-32 resize-y"></textarea>
+                  </select></label><label class="grid gap-2 text-sm">Ваше ім’я *<input name="name" autocomplete="name" minlength="2" maxlength="70" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="grid gap-2 text-sm">Номер телефону *<input name="phone" type="tel" autocomplete="tel" placeholder="+380 …" pattern="\+?[0-9 \(\)\-]{9,24}" maxlength="25" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="field-full sm:col-span-2 grid gap-2 text-sm">Побажання до гри<textarea name="message" maxlength="1000" placeholder="Наприклад: шукаємо кооперативну гру для чотирьох" class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading min-h-32 resize-y"></textarea>
                 </label>
               </div>
             </fieldset>
@@ -123,19 +128,21 @@
             <p id="booking-result" role="status" class="mt-4 text-sm text-muted"></p>
             <noscript><p class="small text-sm text-muted mt-4">Для надсилання заявки потрібен JavaScript.</p></noscript>
           </form>
-          <aside class="card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card">
-            <h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Перед бронюванням</h3>
-            <p class="mb-4">
-              Уточніть у клубі адресу, години роботи та вартість відвідування.
-            </p>
-            <p class="mb-4">
-              Заплануйте час на пояснення правил і повідомте про велику
-              компанію.
-            </p>
-            <a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Правила оренди →</a>
-            <p class="mb-4">
-              <a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="contacts.html">Потрібна допомога? →</a>
-            </p>
+          <aside class="club-booking-help">
+            <section class="club-info-card" aria-labelledby="booking-steps">
+              <h3 id="booking-steps">Як підтвердити бронювання</h3>
+              <ol>
+                <li>Надішліть заявку. У побажаннях можна вказати гру або попросити допомогти з вибором.</li>
+                <li>Дочекайтеся відповіді за вказаним номером. Узгодимо наявність столу, час і вартість.</li>
+                <li>Після підтвердження отримаєте адресу й деталі зустрічі.</li>
+              </ol>
+            </section>
+            <section class="club-info-card" aria-labelledby="booking-hours">
+              <h3 id="booking-hours">Орієнтовний графік</h3>
+              <p><strong>Клуб</strong> · Вт–Пт 14:00–22:00, Сб–Нд 11:00–22:00. Понеділок — вихідний.</p>
+              <p><strong>Підтримка</strong> · Вт–Нд, 12:00–20:00 за Києвом.</p>
+              <a class="text-link" href="contacts.html#feedback">Поставити запитання →</a>
+            </section>
           </aside>
         </div>
       </section>
@@ -148,6 +155,12 @@
         <span>Geeker</span>
       </a>
       <p>© 2026. Навчальний проєкт клубу настільних ігор.</p>
+    </div>
+    <div class="club-footer-contacts">
+      <p><strong>Зв’язок із Geeker</strong></p>
+      <address>hello@geeker.example<br>+380 (00) 000 00 00</address>
+      <p class="club-demo-note">Демонстраційні контакти</p>
+      <a href="contacts.html#club-hours">Графік клубу й підтримки →</a>
     </div>
     <nav aria-label="Навігація у підвалі">
       <a href="index.html">Головна</a>

@@ -1,0 +1,85 @@
+.club-contacts-grid, .club-booking-help {
+  display: grid;
+  gap: clamp(1rem, 3vw, 1.5rem);
+}
+.club-info-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-radius: 1.2rem;
+  background: var(--color-surface);
+}
+.club-info-card h3, .club-visit-note h3 {
+  margin-bottom: .8rem;
+  color: var(--color-heading);
+  font: 700 1.125rem / 1.35 var(--font-heading);
+}
+.club-info-card > * + *, .club-info-card li + li { margin-top: .7rem; }
+.club-info-card ol { padding-inline-start: 1.25rem; list-style: decimal; }
+.club-contact-details, .club-footer-contacts address { font-style: normal; overflow-wrap: anywhere; }
+.club-contact-details dl, .club-hours-list { display: grid; gap: .55rem; }
+.club-contact-details dt, .club-demo-note { color: var(--color-muted); font-size: .875rem; }
+.club-contact-details dd, .club-hours-list dd { color: var(--color-heading); font-weight: 650; }
+.club-hours-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+.club-info-card a, .club-visit-note a { display: inline-block; padding-block: .35rem; }
+.club-visit-note { margin-top: 1.75rem; max-width: 45rem; }
+.club-visit-note a { margin-top: .4rem; }
+#club-hours, #feedback { scroll-margin-top: 5.5rem; }
+
+.lab7-footer__inner { display: grid; align-items: start; }
+.club-footer-contacts { min-width: 0; }
+.club-footer-contacts address { margin-block: .35rem; }
+.club-footer-contacts a {
+  display: inline-block;
+  margin-top: .35rem;
+  padding-block: .25rem;
+  color: var(--color-heading);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.club-footer-contacts a:hover { color: var(--color-focus); }
+@media (min-width: 44rem) {
+  .club-contacts-grid, .lab7-footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab7-footer nav { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (min-width: 64rem) {
+  .lab7-footer__inner { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.4fr); }
+  .lab7-footer nav { grid-column: auto; justify-content: flex-end; }
+}
+
+.hero-control-tray {
+  position: absolute;
+  right: max(1rem, calc((100% - 1200px) / 2));
+  bottom: .75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .4rem;
+  max-width: calc(100% - 2rem);
+}
+.hero-control-tray .hero-motion-toggle { position: static; }
+.hero-control-tray > button {
+  min-height: 44px;
+  padding-inline: .8rem;
+  border: 0;
+  border-radius: 2rem;
+  color: var(--color-heading);
+  background: var(--color-surface);
+  font-size: .78rem;
+  font-weight: 700;
+  transition: background-color .18s, color .18s;
+}
+:root .hero-control-tray > button:hover { background: var(--color-raised); color: var(--color-focus); }
+:root .hero-control-tray > button[hidden],
+:root:not([data-theme="light"]) .hero-control-tray .hero-motion-toggle { display: none; }
+
+.game-photo-dialog figure img { touch-action: pan-y pinch-zoom; user-select: none; }
+.game-photo-swipe-hint { display: none; color: var(--color-muted); font-size: .85rem; }
+@media (any-pointer: coarse) {
+  .game-photo-swipe-hint { display: block; margin: .45rem 0 0; text-align: center; }
+}

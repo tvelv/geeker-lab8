@@ -144,45 +144,81 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const typedLine = document.querySelector('[data-hero-typed]');
-  if (!typedLine || typeof Typed !== 'function') return;
-  const initialText = typedLine.textContent;
-  const hero = typedLine.closest('section');
+  const typingButton = document.querySelector('.hero-typing-toggle');
+  if (!typedLine || !typingButton || typeof Typed !== 'function') return;
+
+  const fallback = typedLine.textContent;
+  const phrases = [
+    'Збирайте друзів за грою.',
+    'Знаходьте компанію за спільним столом.',
+    'Відкривайте нові настільні світи.',
+    'Будуйте стратегії. Створюйте спогади.',
+  ];
+  let phraseIndex = 0;
   let typing;
+  let nextPhraseTimer;
+  let phraseComplete = false;
+  let pauseRequested = false;
+
+  function updateTypingButton() {
+    typingButton.textContent = !pauseRequested ? 'Пауза тексту'
+      : phraseComplete ? 'Відновити текст' : 'Пауза після фрази';
+    if (pauseRequested && !phraseComplete) {
+      typingButton.setAttribute('aria-label', 'Скасувати паузу після фрази');
+    } else {
+      typingButton.removeAttribute('aria-label');
+    }
+  }
+
+  function scheduleNextPhrase(delay) {
+    nextPhraseTimer = window.setTimeout(() => {
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      typePhrase();
+    }, delay);
+  }
+
+  function typePhrase() {
+    typing?.destroy();
+    typedLine.textContent = '';
+    phraseComplete = false;
+    typing = new Typed(typedLine, {
+      strings: [phrases[phraseIndex]],
+      typeSpeed: 40,
+      startDelay: 300,
+      showCursor: true,
+      cursorChar: '▏',
+      autoInsertCss: false,
+      onComplete() {
+        phraseComplete = true;
+        updateTypingButton();
+        if (!pauseRequested) scheduleNextPhrase(2600);
+      },
+    });
+  }
+
+  typingButton.addEventListener('click', () => {
+    pauseRequested = !pauseRequested;
+    window.clearTimeout(nextPhraseTimer);
+    updateTypingButton();
+    if (!pauseRequested && phraseComplete) scheduleNextPhrase(600);
+  });
 
   function syncTyping() {
+    window.clearTimeout(nextPhraseTimer);
+    typing?.destroy();
+    typing = undefined;
+    phraseIndex = 0;
+    phraseComplete = false;
+    pauseRequested = false;
+    typingButton.hidden = reducedMotion.matches;
+    updateTypingButton();
     if (reducedMotion.matches) {
-      typing?.destroy();
-      typing = undefined;
-      typedLine.textContent = initialText;
-      return;
+      typedLine.textContent = fallback;
+    } else {
+      typePhrase();
     }
-    if (!typing) {
-      typedLine.textContent = '';
-      typing = new Typed(typedLine, {
-        strings: [
-          'Збирайте друзів за грою.',
-          'Знаходьте компанію за спільним столом.',
-          'Відкривайте нові настільні світи.',
-          'Будуйте стратегії. Створюйте спогади.',
-        ],
-        typeSpeed: 40,
-        backSpeed: 22,
-        backDelay: 2300,
-        startDelay: 450,
-        loop: true,
-        smartBackspace: true,
-        showCursor: true,
-        cursorChar: '▏',
-        autoInsertCss: false,
-      });
-    }
-    if (hero.classList.contains('hero-motion-paused')) typing.stop();
-    else typing.start();
   }
 
   syncTyping();
   reducedMotion.addEventListener('change', syncTyping);
-  hero.querySelector('.hero-motion-toggle')?.addEventListener('click', () => {
-    requestAnimationFrame(syncTyping);
-  });
 });

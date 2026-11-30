@@ -19,6 +19,7 @@
   
     <link rel="stylesheet" href="css/theme.css?v=motion">
   <script src="js/session-request.js?v=club-sessions" defer></script><link rel="stylesheet" href="css/refinements.css?v=club-look">
+  <link rel="stylesheet" href="css/club-info.css?v=1">
 <link rel="stylesheet" href="css/interactions.css?v=motion">
 </head>
   <body class="bg-canvas font-body text-base leading-relaxed text-ink">
@@ -78,42 +79,45 @@
           </ol>
         </nav>
         <h1 class="mb-4 font-heading text-[clamp(2rem,8vw,3.25rem)] font-bold leading-tight tracking-tight text-heading md:text-[clamp(2.25rem,3.5vw,3.25rem)]">Контакти та локація</h1>
-        <p class="mb-4">Усе, що варто погодити перед першою зустріччю.</p>
+        <p class="mb-4">Дізнайтеся, коли можна написати Geeker, і погодьте деталі першого візиту.</p>
         <a class="text-link" href="#feedback">Написати Geeker ↓</a>
       </header>
       <section class="section section--compact container py-14 md:py-20 !py-12 mx-auto w-[calc(100%-2rem)] max-w-[1200px] md:w-[calc(100%-3rem)]" aria-labelledby="find-title">
-        <h2 id="find-title" class="mb-4 font-heading text-[clamp(1.7rem,3vw,2.25rem)] font-bold leading-tight tracking-tight text-heading">Як нас знайти</h2>
-        <div class="split grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-12">
-          <article class="card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card">
-            <h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Перед тим як вирушати</h3>
-            <address class="not-italic">
-              <p class="mb-4">
-                Точну адресу, години роботи, телефон та сторінки клубу ще не
-                надано у вихідних матеріалах.
-              </p>
+        <h2 id="find-title" class="mb-4 font-heading text-[clamp(1.7rem,3vw,2.25rem)] font-bold leading-tight tracking-tight text-heading">Контакти й графік</h2>
+        <p class="mb-6 text-muted">Контактні дані та години нижче демонстраційні. Щоб надіслати повідомлення, скористайтеся формою.</p>
+        <div class="club-contacts-grid">
+          <section class="club-info-card" aria-labelledby="contact-methods">
+            <h3 id="contact-methods">Як зв’язатися</h3>
+            <address class="club-contact-details">
+              <dl>
+                <div><dt>Електронна пошта</dt><dd>hello@geeker.example</dd></div>
+                <div><dt>Телефон</dt><dd>+380 (00) 000 00 00</dd></div>
+              </dl>
             </address>
-            <p class="mb-4">Перед візитом погодьте ці дані з представником Geeker.</p>
-            <a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="booking.html">Підготувати заявку на зустріч →</a>
-          </article>
-          <aside class="location-panel rounded-2xl border border-line bg-raised p-8 text-center lg:p-12" aria-label="Інформація про локацію">
-            <h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Локація Geeker</h3>
-            <p class="mb-4">Карту буде додано після уточнення адреси клубу.</p>
-          </aside>
+            <a class="text-link" href="#feedback">Написати через форму →</a>
+          </section>
+          <section class="club-info-card" id="club-hours" aria-labelledby="club-hours-title">
+            <h3 id="club-hours-title">Коли ми на зв’язку</h3>
+            <dl class="club-hours-list">
+              <div><dt>Клуб · вівторок–п’ятниця</dt><dd>14:00–22:00</dd></div>
+              <div><dt>Клуб · субота–неділя</dt><dd>11:00–22:00</dd></div>
+              <div><dt>Клуб · понеділок</dt><dd>Вихідний</dd></div>
+              <div><dt>Підтримка · вівторок–неділя</dt><dd>12:00–20:00</dd></div>
+            </dl>
+            <p class="club-demo-note">Усі години за київським часом.</p>
+          </section>
         </div>
-      </section>
-      <section class="section container py-14 md:py-20 mx-auto w-[calc(100%-2rem)] max-w-[1200px] md:w-[calc(100%-3rem)]" aria-labelledby="visit-check-title">
-        <h2 id="visit-check-title" class="mb-4 font-heading text-[clamp(1.7rem,3vw,2.25rem)] font-bold leading-tight tracking-tight text-heading">Перший візит без зайвих питань</h2>
-        <ul class="list-decimal space-y-2 pl-5">
-          <li>Уточніть, чи є вільний стіл на потрібний час.</li>
-          <li>Повідомте кількість гостей і побажання до гри.</li>
-          <li>Погодьте вартість, тривалість та умови відвідування.</li>
-        </ul>
+        <div class="club-visit-note">
+          <h3>Зустрічі у Львові</h3>
+          <p>Адресу та деталі зустрічі повідомляємо після підтвердження заявки. Укажіть кількість гостей і побажання до гри, щоб ми підготувалися до вашого візиту.</p>
+          <a class="text-link" href="booking.html">Подати заявку на бронювання →</a>
+        </div>
       </section>
           <section id="feedback" class="feedback-section mx-auto w-[calc(100%-2rem)] max-w-[1200px] md:w-[calc(100%-3rem)] py-14 md:py-20" aria-labelledby="feedback-title">
         <header class="feedback-heading">
           <p class="mb-2 text-sm font-semibold text-violet-300">На зв’язку</p>
           <h2 id="feedback-title" class="mb-4 font-heading text-3xl font-bold text-heading md:text-4xl">Напишіть Geeker</h2>
-          <p id="feedback-note">Запитайте про ігри, зустрічі чи оренду. Залиште контакти, щоб Geeker міг відповісти.</p>
+          <p id="feedback-note">Запитайте про ігри, зустрічі чи оренду. Вкажіть адресу, на яку вам зручно отримати відповідь.</p>
         </header>
         <form id="feedback-form" method="post" class="feedback-panel rounded-2xl border border-line bg-surface p-6 sm:p-8" aria-describedby="feedback-note">
             <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
@@ -174,6 +178,12 @@
         <span>Geeker</span>
       </a>
       <p>© 2026. Навчальний проєкт клубу настільних ігор.</p>
+    </div>
+    <div class="club-footer-contacts">
+      <p><strong>Зв’язок із Geeker</strong></p>
+      <address>hello@geeker.example<br>+380 (00) 000 00 00</address>
+      <p class="club-demo-note">Демонстраційні контакти</p>
+      <a href="contacts.html#club-hours">Графік клубу й підтримки →</a>
     </div>
     <nav aria-label="Навігація у підвалі">
       <a href="index.html">Головна</a>

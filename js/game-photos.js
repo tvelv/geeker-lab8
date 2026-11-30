@@ -37,8 +37,9 @@ const gamePhotoDialog = document.createElement('dialog');
 gamePhotoDialog.className = 'game-photo-dialog';
 gamePhotoDialog.setAttribute('aria-labelledby', 'game-photo-title');
 gamePhotoDialog.innerHTML = '<header><h2 id="game-photo-title"></h2><button type="button" data-photo-close autofocus aria-label="Закрити фото">✕</button></header>' +
-  '<figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>' +
+  '<figure><img alt="" draggable="false"><figcaption aria-live="polite"></figcaption></figure>' +
   '<div class="game-photo-controls"><button type="button" data-photo-step="-1" aria-label="Попереднє фото">←</button><span data-photo-count></span><button type="button" data-photo-step="1" aria-label="Наступне фото">→</button></div>' +
+  '<p class="game-photo-swipe-hint">Проведіть по фото вліво або вправо</p>' +
   '<a class="game-photo-credit" target="_blank" rel="noopener noreferrer">Зображення на сайті видавця</a>';
 document.body.append(gamePhotoDialog);
 
@@ -56,6 +57,23 @@ function advanceGamePhoto(step) {
   gamePhotoCaption.textContent = caption;
   gamePhotoCount.textContent = (gamePhotoIndex + 1) + ' / ' + gamePhotoSlides.length;
 }
+
+let gamePhotoTouch;
+gamePhotoImage.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'touch' || !event.isPrimary) return;
+  gamePhotoTouch = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  gamePhotoImage.setPointerCapture(event.pointerId);
+});
+gamePhotoImage.addEventListener('pointercancel', () => { gamePhotoTouch = undefined; });
+gamePhotoImage.addEventListener('pointerup', event => {
+  if (gamePhotoTouch?.id !== event.pointerId) return;
+  const dx = event.clientX - gamePhotoTouch.x;
+  const dy = event.clientY - gamePhotoTouch.y;
+  gamePhotoTouch = undefined;
+  if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    advanceGamePhoto(dx < 0 ? 1 : -1);
+  }
+});
 
 gamePhotoDialog.querySelector('[data-photo-close]').addEventListener('click', () => gamePhotoDialog.close());
 for (const button of gamePhotoDialog.querySelectorAll('[data-photo-step]')) {
