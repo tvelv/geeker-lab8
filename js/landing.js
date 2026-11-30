@@ -1,18 +1,11 @@
 /* Local forecast for Lviv and evening planning. */
-const motionButton = document.querySelector('.hero-motion-toggle');
-const motionHero = motionButton.closest('section');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motionHero = document.querySelector('[aria-labelledby="hero-title"]');
 function syncHeroMotion() {
   motionHero.classList.toggle('hero-motion-enabled', !reducedMotion.matches);
-  motionButton.hidden = reducedMotion.matches;
 }
 syncHeroMotion();
 reducedMotion.addEventListener('change', syncHeroMotion);
-motionButton.addEventListener('click', () => {
-  const paused = motionHero.classList.toggle('hero-motion-paused');
-  motionButton.setAttribute('aria-label', paused ? 'Відновити рух банера' : 'Призупинити рух банера');
-  motionButton.querySelector('span').textContent = paused ? 'Відновити банер' : 'Пауза банера';
-});
 
 const weatherStatus = document.querySelector('#weather-status');
 const weatherValue = document.querySelector('#weather-value');

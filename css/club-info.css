@@ -52,32 +52,6 @@
   .lab7-footer nav { grid-column: auto; justify-content: flex-end; }
 }
 
-.hero-control-tray {
-  position: absolute;
-  right: max(1rem, calc((100% - 1200px) / 2));
-  bottom: .75rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: .4rem;
-  max-width: calc(100% - 2rem);
-}
-.hero-control-tray .hero-motion-toggle { position: static; }
-.hero-control-tray > button {
-  min-height: 44px;
-  padding-inline: .8rem;
-  border: 0;
-  border-radius: 2rem;
-  color: var(--color-heading);
-  background: var(--color-surface);
-  font-size: .78rem;
-  font-weight: 700;
-  transition: background-color .18s, color .18s;
-}
-:root .hero-control-tray > button:hover { background: var(--color-raised); color: var(--color-focus); }
-:root .hero-control-tray > button[hidden],
-:root:not([data-theme="light"]) .hero-control-tray .hero-motion-toggle { display: none; }
-
 .game-photo-dialog figure img { touch-action: pan-y pinch-zoom; user-select: none; }
 .game-photo-swipe-hint { display: none; color: var(--color-muted); font-size: .85rem; }
 @media (any-pointer: coarse) {
