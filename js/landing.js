@@ -101,22 +101,29 @@ if ('IntersectionObserver' in window) {
 }
 
 const finder = document.getElementById('plan');
+let finderObserver;
+let finderStarted = false;
+
 function startFinder() {
+  if (finderStarted) return;
+  finderStarted = true;
+  finderObserver?.disconnect();
   import('./game-finder.js?v=selfwork').catch(() => {
     document.getElementById('finder-status').textContent =
       'Підбір не завантажився. Оновіть сторінку або відкрийте каталог напряму.';
   });
 }
 
-if ('IntersectionObserver' in window) {
-  const finderObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    finderObserver.disconnect();
-    startFinder();
+if (location.hash === '#plan' || !('IntersectionObserver' in window)) {
+  startFinder();
+} else {
+  finderObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) startFinder();
   }, { rootMargin: '600px' });
   finderObserver.observe(finder);
-} else {
-  startFinder();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#plan') startFinder();
+  });
 }
 
 
