@@ -1,8 +1,10 @@
 from html.parser import HTMLParser
 from pathlib import Path
+from subprocess import run
 from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+run(["node", "scripts/build_home_css.mjs", "--check"], cwd=ROOT, check=True)
 
 class Page(HTMLParser):
     def __init__(self, path):

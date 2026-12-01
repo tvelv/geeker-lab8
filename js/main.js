@@ -14,8 +14,8 @@ document.querySelectorAll("[data-card-interaction]").forEach((card) => {
     const expanded = pinned || (hovering && !suppressed);
     card.classList.toggle("is-expanded", expanded);
     toggle.setAttribute("aria-expanded", String(expanded));
-    toggle.setAttribute("aria-label", `${expanded ? "Сховати" : "Показати"} опис ${isGame ? "гри" : "події"} ${title}`);
     label.textContent = expanded ? (isGame ? "До обкладинки" : "Згорнути опис") : (isGame ? "Про гру" : "Детальніше про формат");
+    toggle.setAttribute("aria-label", label.textContent + " · " + title);
     content.inert = !expanded;
     content.setAttribute("aria-hidden", String(!expanded));
     if (front) {

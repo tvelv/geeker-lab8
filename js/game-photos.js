@@ -39,13 +39,13 @@ gamePhotoDialog.setAttribute('aria-labelledby', 'game-photo-title');
 gamePhotoDialog.innerHTML = '<header><h2 id="game-photo-title"></h2><button type="button" data-photo-close autofocus aria-label="Закрити фото">✕</button></header>' +
   '<figure><img alt="" draggable="false"><figcaption aria-live="polite"></figcaption></figure>' +
   '<div class="game-photo-controls"><button type="button" data-photo-step="-1" aria-label="Попереднє фото">←</button><span data-photo-count></span><button type="button" data-photo-step="1" aria-label="Наступне фото">→</button></div>' +
-  '<p class="game-photo-swipe-hint">Проведіть по фото вліво або вправо</p>' +
-  '<a class="game-photo-credit" target="_blank" rel="noopener noreferrer">Зображення на сайті видавця</a>';
+  '<p class="game-photo-swipe-hint">Проведіть по фото вліво або вправо</p>';
 document.body.append(gamePhotoDialog);
 
 const gamePhotoImage = gamePhotoDialog.querySelector('img');
 const gamePhotoCaption = gamePhotoDialog.querySelector('figcaption');
 const gamePhotoCount = gamePhotoDialog.querySelector('[data-photo-count]');
+let gamePhotoCredit;
 let gamePhotoSlides = [];
 let gamePhotoIndex = 0;
 
@@ -99,9 +99,17 @@ for (const card of document.querySelectorAll('.game-card')) {
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.addEventListener('click', () => {
     gamePhotoDialog.querySelector('h2').textContent = 'Фото гри «' + title + '»';
-    gamePhotoDialog.querySelector('a').href = details.source;
+    if (!gamePhotoCredit) {
+      gamePhotoCredit = document.createElement('a');
+      gamePhotoCredit.className = 'game-photo-credit';
+      gamePhotoCredit.target = '_blank';
+      gamePhotoCredit.rel = 'noopener noreferrer';
+      gamePhotoCredit.textContent = 'Зображення на сайті видавця';
+      gamePhotoDialog.append(gamePhotoCredit);
+    }
+    gamePhotoCredit.href = details.source;
     gamePhotoSlides = [
-      {src: cover.currentSrc || cover.src, caption: 'Обкладинка гри «' + title + '»'},
+      {src: cover.dataset.photoCover || cover.currentSrc || cover.src, caption: 'Обкладинка гри «' + title + '»'},
       ...details.photos.map(([name, caption]) => ({src: 'assets/images/games/detail/' + name + '.webp', caption}))
     ];
     gamePhotoIndex = 0;

@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    if (typeof Fancybox !== 'undefined' && document.getElementById('fancybox-css').sheet) {
+    if (typeof Fancybox !== 'undefined' && document.getElementById('fancybox-css')?.sheet) {
       Fancybox.bind(gallery, '[data-fancybox="geeker-covers"]', {
         Carousel: { transition: reducedMotion.matches ? false : 'slide' },
         Images: { zoom: !reducedMotion.matches },
@@ -110,12 +110,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function whenStylesReady(id) {
-    const link = document.getElementById(id);
-    if (!link || link.sheet) return Promise.resolve();
+  function loadGalleryAsset(element, url) {
     return new Promise((resolve) => {
-      link.addEventListener('load', resolve, { once: true });
-      link.addEventListener('error', resolve, { once: true });
+      element.addEventListener('load', resolve, { once: true });
+      element.addEventListener('error', resolve, { once: true });
+      if (element.tagName === 'LINK') {
+        element.rel = 'stylesheet';
+        element.href = url;
+        document.getElementById('home-css').before(element);
+      } else {
+        element.src = url;
+        document.head.append(element);
+      }
     });
   }
 
@@ -123,11 +129,18 @@ document.addEventListener('DOMContentLoaded', () => {
   function startGallery() {
     if (started) return;
     started = true;
+    const swiperStyle = document.createElement('link');
+    swiperStyle.id = 'swiper-css';
+    const fancyboxStyle = document.createElement('link');
+    fancyboxStyle.id = 'fancybox-css';
     Promise.all([
-      whenStylesReady('swiper-css'),
-      whenStylesReady('fancybox-css'),
+      loadGalleryAsset(swiperStyle, 'https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css'),
+      loadGalleryAsset(fancyboxStyle, 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css'),
+      loadGalleryAsset(document.createElement('script'), 'https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js'),
+      loadGalleryAsset(document.createElement('script'), 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js'),
     ]).then(initializeGallery);
   }
+
 
   const media = document.querySelector('[data-video-carousel]');
   const nearGallery = new IntersectionObserver((entries) => {
