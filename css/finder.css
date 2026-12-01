@@ -37,15 +37,26 @@
   color: var(--color-heading);
 }
 .finder-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1.25rem; }
-.finder-buttons > button { min-height: 3rem; }
+.finder-buttons > button, #finder-copy { min-height: 3rem; padding-inline: 1rem; }
+.finder-form .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .finder-status { margin-top: 1.2rem; max-width: 60ch; color: var(--color-heading); }
 .finder-status:empty { margin-top: 0; }
 .finder-results {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
+.finder-result:only-child { max-width: 25rem; }
 .finder-result {
   display: grid;
   grid-template-rows: auto auto auto 1fr auto auto;
