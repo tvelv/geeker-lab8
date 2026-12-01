@@ -161,8 +161,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const fallback = typedLine.textContent;
   let typing;
+  let typingTimer;
 
   function syncTyping() {
+    window.clearTimeout(typingTimer);
     if (reducedMotion.matches) {
       typing?.destroy();
       typing = undefined;
@@ -170,6 +172,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (typing) return;
+    typingTimer = window.setTimeout(startTyping, 650);
+  }
+
+  function startTyping() {
     typedLine.textContent = '';
     typing = new Typed(typedLine, {
       strings: [

@@ -106,3 +106,7 @@
 }
 
 .geeker-hero-picture { display: contents; }
+
+.geeker-hero-line { contain: layout style; }
+
+.geeker-landing :is(#about, #budget, #plan, #faq) { content-visibility: auto; contain-intrinsic-block-size: auto 28rem; }
