@@ -104,3 +104,5 @@
   #gallery, #media { contain-intrinsic-block-size: auto 30rem; }
   #contacts { contain-intrinsic-block-size: auto 53rem; }
 }
+
+.geeker-hero-picture { display: contents; }

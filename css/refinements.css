@@ -88,7 +88,7 @@ main :is(.faq, #faq, .sessions-faq) summary { min-block-size: 44px; align-conten
 .geeker-landing [aria-labelledby="hero-title"] { border-bottom: 0; }
 :root:not([data-theme="light"]) .geeker-landing .geeker-hero-art {
   animation: none;
-  filter: brightness(1.12) saturate(1.04);
+  filter: none;
   object-position: 70% center;
 }
 :root:not([data-theme="light"]) .geeker-landing .geeker-hero-veil {
