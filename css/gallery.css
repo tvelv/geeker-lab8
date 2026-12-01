@@ -92,3 +92,15 @@
 @media (prefers-reduced-motion: reduce) {
   .geeker-video-card a:is(:hover, :focus-visible) .geeker-video-card__play { transform: none; }
 }
+
+/* Allow the browser to defer layout and painting for the long, independent sections below the fold. */
+#games, #gallery, #media, #contacts { content-visibility: auto; }
+#games { contain-intrinsic-block-size: auto 36rem; }
+#gallery { contain-intrinsic-block-size: auto 34rem; }
+#media { contain-intrinsic-block-size: auto 29rem; }
+#contacts { contain-intrinsic-block-size: auto 35rem; }
+@media (max-width: 47.99rem) {
+  #games { contain-intrinsic-block-size: auto 110rem; }
+  #gallery, #media { contain-intrinsic-block-size: auto 30rem; }
+  #contacts { contain-intrinsic-block-size: auto 53rem; }
+}
