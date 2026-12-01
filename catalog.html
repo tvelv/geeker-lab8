@@ -7,6 +7,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Каталог ігор. Geeker - настільні ігри, зустрічі з друзями та ігрові події.">
     <title>Каталог ігор | Geeker</title>
+    <link rel="canonical" href="https://geeker-lab8.vercel.app/catalog.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Geeker">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:title" content="Каталог ігор | Geeker">
+    <meta property="og:description" content="Каталог ігор. Geeker - настільні ігри, зустрічі з друзями та ігрові події.">
+    <meta property="og:url" content="https://geeker-lab8.vercel.app/catalog.html">
+    <meta property="og:image" content="https://geeker-lab8.vercel.app/assets/images/geeker-social.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Geeker — клуб настільних ігор. Ілюстрація з кубиками та фішками.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="js/analytics.js?v=selfwork" defer></script>
     <link rel="icon" href="assets/images/geeker-mark.svg" type="image/svg+xml" sizes="any">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +32,8 @@
   <link rel="stylesheet" href="css/club-info.css?v=1">
 <script src="js/game-photos.js?v=lab12" defer></script>
 <link rel="stylesheet" href="css/interactions.css?v=motion">
+<link rel="stylesheet" href="css/finder.css?v=selfwork">
+<script type="module" src="js/catalog-data.js?v=selfwork"></script>
 </head>
   <body class="bg-canvas font-body text-base leading-relaxed text-ink">
     <a class="skip-link fixed -top-24 left-4 z-50 rounded-lg bg-heading p-4 text-canvas focus:top-4 transition-colors hover:text-heading" href="#main">Перейти до вмісту</a>
@@ -77,6 +93,7 @@
         </nav>
         <h1 class="mb-4 font-heading text-[clamp(2rem,8vw,3.25rem)] font-bold leading-tight tracking-tight text-heading md:text-[clamp(2.25rem,3.5vw,3.25rem)]">Каталог ігор</h1>
         <p class="mb-4">Оберіть формат для своєї наступної зустрічі.</p>
+        <a class="text-link" href="index.html#plan">Підібрати гру за параметрами →</a>
       </header>
       <section class="container section section--compact mx-auto w-[calc(100%-2rem)] max-w-[1200px] md:w-[calc(100%-3rem)] py-14 md:py-20 !py-12" aria-labelledby="catalog-title">
         <h2 id="catalog-title" class="mb-4 font-heading text-[clamp(1.7rem,3vw,2.25rem)] font-bold leading-tight tracking-tight text-heading">Ігри для вашої зустрічі</h2>
@@ -94,12 +111,12 @@
           Показано 8 ігор
         </p>
         <div class="card-grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" id="catalog-grid">
-          <article class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Крила wingspan" data-card-interaction="flip">
+          <article id="catalog-wingspan" class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Крила wingspan" data-card-interaction="flip">
   <div class="flip-card__inner">
-    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/wingspan.png" alt="Коробка гри Крила" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Крила</h3><p class="small text-sm text-muted mb-4">Wingspan</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>1–5 гравців</span><span>40–70 хв</span></p></div>
+    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/wingspan.png" alt="Коробка гри Крила" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Крила</h3><p class="small text-sm text-muted mb-4">Wingspan</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>1–5 гравців</span><span>40–70 хв</span><span>Вік 14+</span></p></div>
     <div class="flip-card__face flip-card__back" id="game-details-wingspan">
       <span class="card-eyebrow">ПРО ГРУ</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Крила</h3><p class="mb-4">Приваблюйте птахів до заповідника та поєднуйте їхні здібності у вигідні комбінації.</p>
-      <p class="small text-sm text-muted mb-4">Спостерігайте за птахами, збирайте ресурси й будуйте ланцюжки дій. Добрий вибір, якщо подобається поступово розвивати власну стратегію.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>1–5 гравців</span><span>40–70 хв</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
+      <p class="small text-sm text-muted mb-4">Спостерігайте за птахами, збирайте ресурси й будуйте ланцюжки дій. Добрий вибір, якщо подобається поступово розвивати власну стратегію.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>1–5 гравців</span><span>40–70 хв</span><span>Вік 14+</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
     </div>
   </div>
   <div class="game-card-actions">
@@ -111,12 +128,12 @@
   </a>
 </div>
 </article>
-          <article class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="CATAN catan" data-card-interaction="flip">
+          <article id="catalog-catan" class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="CATAN catan" data-card-interaction="flip">
   <div class="flip-card__inner">
-    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/catan.png" alt="Коробка гри CATAN" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">CATAN</h3><p class="small text-sm text-muted mb-4">Розбудова острова</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>3–4 гравців</span><span>60–90 хв</span></p></div>
+    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/catan.png" alt="Коробка гри CATAN" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">CATAN</h3><p class="small text-sm text-muted mb-4">Розбудова острова</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>3–4 гравців</span><span>60–90 хв</span><span>Вік 10+</span></p></div>
     <div class="flip-card__face flip-card__back" id="game-details-catan">
       <span class="card-eyebrow">ПРО ГРУ</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">CATAN</h3><p class="mb-4">Збирайте ресурси, обмінюйтеся з сусідами та будуйте дороги й поселення на острові.</p>
-      <p class="small text-sm text-muted mb-4">Торгівля та переговори впливають на кожну партію. Підійде компанії, яка любить домовлятися й змагатися за найкращі місця на полі.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>3–4 гравців</span><span>60–90 хв</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
+      <p class="small text-sm text-muted mb-4">Торгівля та переговори впливають на кожну партію. Підійде компанії, яка любить домовлятися й змагатися за найкращі місця на полі.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>3–4 гравців</span><span>60–90 хв</span><span>Вік 10+</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
     </div>
   </div>
   <div class="game-card-actions">
@@ -128,12 +145,12 @@
   </a>
 </div>
 </article>
-          <article class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Компанія" data-title="Dixit dixit" data-card-interaction="flip">
+          <article id="catalog-dixit" class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Компанія" data-title="Dixit dixit" data-card-interaction="flip">
   <div class="flip-card__inner">
-    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/dixit.webp" alt="Коробка гри Dixit" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Компанія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Dixit</h3><p class="small text-sm text-muted mb-4">Асоціації та уява</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>3–8 гравців</span><span>30 хв</span></p></div>
+    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/dixit.webp" alt="Коробка гри Dixit" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Компанія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Dixit</h3><p class="small text-sm text-muted mb-4">Асоціації та уява</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>3–8 гравців</span><span>30 хв</span><span>Вік 8+</span></p></div>
     <div class="flip-card__face flip-card__back" id="game-details-dixit">
       <span class="card-eyebrow">ПРО ГРУ</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Dixit</h3><p class="mb-4">Придумуйте підказки до казкових ілюстрацій та відгадуйте, яку карту обрав оповідач.</p>
-      <p class="small text-sm text-muted mb-4">Тут важливі асоціації, фантазія та вміння відчути думки друзів. Пояснення коротке, а кожен новий оповідач змінює настрій партії.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>3–8 гравців</span><span>30 хв</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
+      <p class="small text-sm text-muted mb-4">Тут важливі асоціації, фантазія та вміння відчути думки друзів. Пояснення коротке, а кожен новий оповідач змінює настрій партії.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>3–8 гравців</span><span>30 хв</span><span>Вік 8+</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
     </div>
   </div>
   <div class="game-card-actions">
@@ -145,12 +162,12 @@
   </a>
 </div>
 </article>
-          <article class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Кооперація" data-title="Mysterium mysterium" data-card-interaction="flip">
+          <article id="catalog-mysterium" class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Кооперація" data-title="Mysterium mysterium" data-card-interaction="flip">
   <div class="flip-card__inner">
-    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/mysterium.webp" alt="Коробка гри Mysterium" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Кооперація</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Mysterium</h3><p class="small text-sm text-muted mb-4">Спільне розслідування</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>3–7 гравців</span><span>42 хв</span></p></div>
+    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/mysterium.webp" alt="Коробка гри Mysterium" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Кооперація</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Mysterium</h3><p class="small text-sm text-muted mb-4">Спільне розслідування</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>3–7 гравців</span><span>42 хв</span><span>Вік 10+</span></p></div>
     <div class="flip-card__face flip-card__back" id="game-details-mysterium">
       <span class="card-eyebrow">ПРО ГРУ</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Mysterium</h3><p class="mb-4">Тлумачте загадкові видіння привида та разом розкрийте таємницю старого маєтку.</p>
-      <p class="small text-sm text-muted mb-4">Один учасник дає підказки образами, інші обговорюють їхні значення. Обирайте, якщо хочете разом розгадувати загадки.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>3–7 гравців</span><span>42 хв</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
+      <p class="small text-sm text-muted mb-4">Один учасник дає підказки образами, інші обговорюють їхні значення. Обирайте, якщо хочете разом розгадувати загадки.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>3–7 гравців</span><span>42 хв</span><span>Вік 10+</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
     </div>
   </div>
   <div class="game-card-actions">
@@ -162,12 +179,12 @@
   </a>
 </div>
 </article>
-          <article class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Harmonies harmonies" data-card-interaction="flip">
+          <article id="catalog-harmonies" class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Harmonies harmonies" data-card-interaction="flip">
   <div class="flip-card__inner">
-    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/harmonies.webp" alt="Коробка гри Harmonies" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Harmonies</h3><p class="small text-sm text-muted mb-4">Природа у ваших руках</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>1–4 гравців</span><span>30 хв</span></p></div>
+    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/harmonies.webp" alt="Коробка гри Harmonies" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Harmonies</h3><p class="small text-sm text-muted mb-4">Природа у ваших руках</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>1–4 гравців</span><span>30 хв</span><span>Вік 10+</span></p></div>
     <div class="flip-card__face flip-card__back" id="game-details-harmonies">
       <span class="card-eyebrow">ПРО ГРУ</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Harmonies</h3><p class="mb-4">Викладайте різнокольорові фішки, створюйте ландшафти та знаходьте місце для тварин.</p>
-      <p class="small text-sm text-muted mb-4">Створюйте об’ємний пейзаж і поєднуйте його з потребами тварин. Для тих, кому подобаються просторові головоломки та спокійний темп.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>1–4 гравців</span><span>30 хв</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
+      <p class="small text-sm text-muted mb-4">Створюйте об’ємний пейзаж і поєднуйте його з потребами тварин. Для тих, кому подобаються просторові головоломки та спокійний темп.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>1–4 гравців</span><span>30 хв</span><span>Вік 10+</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
     </div>
   </div>
   <div class="game-card-actions">
@@ -179,12 +196,12 @@
   </a>
 </div>
 </article>
-          <article class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Wyrmspan wyrmspan" data-card-interaction="flip">
+          <article id="catalog-wyrmspan" class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Wyrmspan wyrmspan" data-card-interaction="flip">
   <div class="flip-card__inner">
-    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/wyrmspan.png" alt="Коробка гри Wyrmspan" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Wyrmspan</h3><p class="small text-sm text-muted mb-4">Заповідник драконів</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>1–5 гравців</span><span>90 хв</span></p></div>
+    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/wyrmspan.png" alt="Коробка гри Wyrmspan" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Wyrmspan</h3><p class="small text-sm text-muted mb-4">Заповідник драконів</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>1–5 гравців</span><span>90 хв</span><span>Вік 14+</span></p></div>
     <div class="flip-card__face flip-card__back" id="game-details-wyrmspan">
       <span class="card-eyebrow">ПРО ГРУ</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Wyrmspan</h3><p class="mb-4">Досліджуйте печери, приваблюйте драконів та розвивайте власний незвичайний заповідник.</p>
-      <p class="small text-sm text-muted mb-4">Плануйте експедиції, розширюйте печери й поєднуйте здібності драконів. Для гравців, які люблять розвивати власну систему дій.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>1–5 гравців</span><span>90 хв</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
+      <p class="small text-sm text-muted mb-4">Плануйте експедиції, розширюйте печери й поєднуйте здібності драконів. Для гравців, які люблять розвивати власну систему дій.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>1–5 гравців</span><span>90 хв</span><span>Вік 14+</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
     </div>
   </div>
   <div class="game-card-actions">
@@ -196,12 +213,12 @@
   </a>
 </div>
 </article>
-          <article class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Dice Forge dice-forge" data-card-interaction="flip">
+          <article id="catalog-dice-forge" class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Dice Forge dice-forge" data-card-interaction="flip">
   <div class="flip-card__inner">
-    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/dice-forge.webp" alt="Коробка гри Dice Forge" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Dice Forge</h3><p class="small text-sm text-muted mb-4">Створіть власні кубики</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>2–4 гравців</span><span>45 хв</span></p></div>
+    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/dice-forge.webp" alt="Коробка гри Dice Forge" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Dice Forge</h3><p class="small text-sm text-muted mb-4">Створіть власні кубики</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>2–4 гравців</span><span>45 хв</span><span>Вік 10+</span></p></div>
     <div class="flip-card__face flip-card__back" id="game-details-dice-forge">
       <span class="card-eyebrow">ПРО ГРУ</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Dice Forge</h3><p class="mb-4">Змінюйте грані своїх кубиків, отримуйте ресурси та вирушайте на героїчні випробування.</p>
-      <p class="small text-sm text-muted mb-4">Покращуйте кубики просто під час партії. Вдале поєднання тактичного вибору, випадковості та змагання за корисні нагороди.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>2–4 гравців</span><span>45 хв</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
+      <p class="small text-sm text-muted mb-4">Покращуйте кубики просто під час партії. Вдале поєднання тактичного вибору, випадковості та змагання за корисні нагороди.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>2–4 гравців</span><span>45 хв</span><span>Вік 10+</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
     </div>
   </div>
   <div class="game-card-actions">
@@ -213,12 +230,12 @@
   </a>
 </div>
 </article>
-          <article class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Scythe scythe" data-card-interaction="flip">
+          <article id="catalog-scythe" class="card game-card flip-card min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card flex flex-col items-start" data-category="Стратегія" data-title="Scythe scythe" data-card-interaction="flip">
   <div class="flip-card__inner">
-    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/scythe.png" alt="Коробка гри Scythe" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Scythe</h3><p class="small text-sm text-muted mb-4">Механізми та території</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>1–5 гравців</span><span>115 хв</span></p></div>
+    <div class="flip-card__face flip-card__front"><img class="game-art game-cover mb-6 w-full rounded-lg aspect-[4/3] bg-[#eeeaf7] p-4 object-contain" src="assets/images/games/scythe.png" alt="Коробка гри Scythe" width="640" height="480" loading="lazy"><span class="tag mb-6 inline-block max-w-full self-start rounded-lg bg-accent px-3 py-1 text-xs font-bold text-canvas">Стратегія</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Scythe</h3><p class="small text-sm text-muted mb-4">Механізми та території</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>1–5 гравців</span><span>115 хв</span><span>Вік 14+</span></p></div>
     <div class="flip-card__face flip-card__back" id="game-details-scythe">
       <span class="card-eyebrow">ПРО ГРУ</span><h3 class="mb-4 font-heading text-lg font-bold leading-snug text-heading">Scythe</h3><p class="mb-4">Розвивайте господарство, керуйте мехами та змагайтеся за вплив в альтернативній Європі.</p>
-      <p class="small text-sm text-muted mb-4">Поєднуйте економічний розвиток, дослідження й контроль територій. Підійде компанії, готовій до тривалішої стратегічної партії.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4"><span>1–5 гравців</span><span>115 хв</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
+      <p class="small text-sm text-muted mb-4">Поєднуйте економічний розвиток, дослідження й контроль територій. Підійде компанії, готовій до тривалішої стратегічної партії.</p><p class="meta mt-auto flex flex-wrap gap-4 pt-4 text-sm text-muted mb-4" data-game-facts><span>1–5 гравців</span><span>115 хв</span><span>Вік 14+</span></p><a class="text-link text-heading underline underline-offset-4 transition-colors hover:text-focus transition-colors hover:text-heading" href="rental.html">Умови оренди →</a>
     </div>
   </div>
   <div class="game-card-actions">

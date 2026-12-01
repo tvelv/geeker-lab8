@@ -1,0 +1,108 @@
+{
+  "games": [
+    {
+      "id": "wingspan",
+      "title": "Крила",
+      "genre": "strategy",
+      "playersMin": 1,
+      "playersMax": 5,
+      "ageMin": 14,
+      "minutesMin": 40,
+      "minutesMax": 70,
+      "cover": "assets/images/games/wingspan-thumb.webp",
+      "description": "Заселяйте птахів у різні середовища й будуйте комбінації із здібностей карт.",
+      "source": "https://store.stonemaiergames.com/products/wingspan"
+    },
+    {
+      "id": "catan",
+      "title": "CATAN",
+      "genre": "strategy",
+      "playersMin": 3,
+      "playersMax": 4,
+      "ageMin": 10,
+      "minutesMin": 60,
+      "minutesMax": 90,
+      "cover": "assets/images/games/catan-thumb.webp",
+      "description": "Торгуйте ресурсами, будуйте дороги й розширюйте поселення на острові.",
+      "source": "https://www.catan.com/catan"
+    },
+    {
+      "id": "dixit",
+      "title": "Dixit",
+      "genre": "party",
+      "playersMin": 3,
+      "playersMax": 8,
+      "ageMin": 8,
+      "minutesMin": 30,
+      "minutesMax": 30,
+      "cover": "assets/images/games/dixit-thumb.webp",
+      "description": "Вигадуйте підказки до ілюстрацій та відгадуйте, яку карту обрав оповідач.",
+      "source": "https://www.libellud.com/game/dixit/"
+    },
+    {
+      "id": "mysterium",
+      "title": "Mysterium",
+      "genre": "cooperative",
+      "playersMin": 3,
+      "playersMax": 7,
+      "ageMin": 10,
+      "minutesMin": 42,
+      "minutesMax": 42,
+      "cover": "assets/images/games/mysterium-thumb.webp",
+      "description": "Обговорюйте образи з карт-видінь і разом розкривайте таємницю маєтку.",
+      "source": "https://www.libellud.com/game/mysterium/"
+    },
+    {
+      "id": "harmonies",
+      "title": "Harmonies",
+      "genre": "strategy",
+      "playersMin": 1,
+      "playersMax": 4,
+      "ageMin": 10,
+      "minutesMin": 30,
+      "minutesMax": 30,
+      "cover": "assets/images/games/harmonies.webp",
+      "description": "Створюйте ландшафти з кольорових жетонів і заселяйте їх тваринами.",
+      "source": "https://www.libellud.com/game/harmonies/"
+    },
+    {
+      "id": "wyrmspan",
+      "title": "Wyrmspan",
+      "genre": "strategy",
+      "playersMin": 1,
+      "playersMax": 5,
+      "ageMin": 14,
+      "minutesMin": 90,
+      "minutesMax": 90,
+      "cover": "assets/images/games/wyrmspan.png",
+      "description": "Досліджуйте печери, збирайте ресурси й приваблюйте драконів.",
+      "source": "https://store.stonemaiergames.com/products/wyrmspan"
+    },
+    {
+      "id": "dice-forge",
+      "title": "Dice Forge",
+      "genre": "strategy",
+      "playersMin": 2,
+      "playersMax": 4,
+      "ageMin": 10,
+      "minutesMin": 45,
+      "minutesMax": 45,
+      "cover": "assets/images/games/dice-forge.webp",
+      "description": "Змінюйте грані кубиків, щоб зібрати ресурси й пройти випробування.",
+      "source": "https://www.libellud.com/game/dice-forge/"
+    },
+    {
+      "id": "scythe",
+      "title": "Scythe",
+      "genre": "strategy",
+      "playersMin": 1,
+      "playersMax": 5,
+      "ageMin": 14,
+      "minutesMin": 115,
+      "minutesMax": 115,
+      "cover": "assets/images/games/scythe.png",
+      "description": "Розвивайте свою фракцію, керуйте ресурсами й змагайтеся за території.",
+      "source": "https://store.stonemaiergames.com/products/scythe"
+    }
+  ]
+}

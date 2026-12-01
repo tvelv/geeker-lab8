@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const parts = [
-  'tailwind', 'custom-styles', 'gallery', 'theme', 'refinements', 'club-info', 'interactions',
+  'tailwind', 'custom-styles', 'gallery', 'theme', 'refinements', 'club-info', 'interactions', 'finder', 'finder-utilities',
 ];
 const cssDirectory = new URL('../css/', import.meta.url);
 const page = new URL('../index.html', import.meta.url);

@@ -1,23 +1,33 @@
-# Geeker — ЛР №8
+# Geeker — підсумкова самостійна робота
 
-Статичний сайт навчального клубу настільних ігор. За основу взято готовий лендинг ЛР №7. Цей репозиторій є окремою версією для роботи з Git і розгортання.
+Україномовний сайт демонстраційного клубу настільних ігор. Варіант №18 «Кубики та карти». Користувач підбирає гру за кількістю гравців, віком наймолодшого, часом і жанром.
+
+- [Публічний Geeker на Vercel](https://geeker-lab8.vercel.app/)
+- [Підбір ігор](https://geeker-lab8.vercel.app/#plan)
+- [Дзеркало GitHub Pages](https://tvelv.github.io/geeker-lab8/)
 
 ## Локальний перегляд
 
-Запустіть `python -m http.server 5538` у корені репозиторію та відкрийте http://127.0.0.1:5538/. Tailwind CSS уже скомпільовано. Для карти, відео і погоди потрібен інтернет.
+Запустіть python -m http.server 5538 з кореня репозиторію та відкрийте http://127.0.0.1:5538/. Для CDN, карти, відео, погоди й надсилання форм потрібне підключення до інтернету.
 
-Перевірка локальних посилань: `python scripts/check_site.py` (Python 3.9 або новіший).
+## Як влаштовано сайт
 
-## Публікація
+- index.html — лендинг, підбір, калькулятор, галерея й відео.
+- catalog.html — каталог, пошук і фільтр за жанром, фото ігор.
+- booking.html, contacts.html, about.html — бронювання, зв’язок і інформація про клуб.
+- events.html, sessions.html, rental.html — події, ігрові сеанси й оренда.
+- assets/data/data.json — ігри, характеристики, локальні обкладинки та адреси сторінок видавців.
+- js/game-data.js — асинхронне завантаження, перевірка чотирьох умов і сортування. js/game-finder.js — форма й картки результатів.
+- js/theme.js — світла й темна теми зі збереженням вибору. Для позначки підбору застосовано dark: з Tailwind CSS.
+- js/analytics.js — анонімізовані перегляди на Vercel. Параметри підбору й контактні поля не передаються в аналітику.
+- Swiper, Fancybox і Typed.js відповідають за каруселі, галерею та друк тексту. Open-Meteo використовується для погоди, Web3Forms — для заявок із форм.
 
-- GitHub Pages: Settings → Pages → Deploy from a branch → main → / (root).
-- Netlify: Import an existing project → GitHub → цей репозиторій. Папку публікації задає netlify.toml; окрема збірка не потрібна.
-- [Попередня версія ЛР №7 на Netlify](https://lab7sitesss.netlify.app/) зберігається окремо.
+У підборі враховується верхня межа часу гри. Результат є рекомендацією. Підтвердження бронювання надходить окремо.
 
-## Лабораторні роботи 9 і 10
+## Перевірка та оновлення
 
-- [Форма зворотного зв’язку](https://tvelv.github.io/geeker-lab8/contacts.html#feedback). Перевірка полів і діалог успіху працюють у браузері. Дані форми не передаються.
-- [Інтерактивна галерея](https://tvelv.github.io/geeker-lab8/#gallery). Swiper керує каруселлю, Fancybox відкриває обкладинки, Typed.js анімує короткий текст у банері.
-- [Гілка прототипу](https://github.com/tvelv/geeker-lab8/tree/lab10-stackblitz) та [відкриття в StackBlitz](https://tvelv.github.io/geeker-lab8/lab10-preview.html).
-- [Публічна копія на Netlify](https://geeker-lab8.netlify.app/) оновлюється з гілки main.
-- [Публічна копія на Vercel](https://geeker-lab8.vercel.app/) оновлюється з гілки main.
+Для перевірки локальних посилань, відповідності CSS і даних каталогу запустіть python scripts/check_site.py. Потрібні Node.js 22 та Python 3.9 або новіші. Якщо змінили один зі стилів головної, виконайте node scripts/build_home_css.mjs.
+
+Варіанти Tailwind для підбору скомпільовано з styles/finder.tailwind.css. За потреби оновіть їх командою npx @tailwindcss/cli@4.1.18 -i styles/finder.tailwind.css -o css/finder-utilities.css --minify і повторно згенеруйте стилі головної.
+
+GitHub Actions перевіряє JavaScript, ресурси й посилання. Окремі задачі публікують GitHub Pages і звіряють реліз Vercel.

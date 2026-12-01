@@ -100,34 +100,6 @@ if ('IntersectionObserver' in window) {
   updateWeather();
 }
 
-const form = document.querySelector('#evening-plan');
-const result = document.querySelector('#plan-result');
-const copy = document.querySelector('#copy-plan');
-form.addEventListener('submit', event => {
- event.preventDefault();
- const games = {
-   'Асоціації та уява': { title: 'Dixit', min: 3, max: 8 },
-   'Стратегічні рішення': { title: 'Крила', min: 1, max: 5 },
-   'Командна взаємодія': { title: 'Mysterium', min: 3, max: 7 },
- };
- const players = Number(form.elements.players.value);
- const mood = form.elements.mood.value;
- const game = games[mood];
- let suggestion = 'Перегляньте в каталозі ігри для вашої кількості учасників.';
- if (players >= game.min && players <= game.max) {
-   suggestion = 'Спробуйте «' + game.title + '».';
- } else if (players >= 6) {
-   suggestion = 'Для такої компанії можна розділитися на кілька столів. Укажіть бажаний формат у заявці на бронювання.';
- }
- result.textContent = 'Учасників: ' + players + '. Настрій: ' + mood.toLocaleLowerCase('uk') + '. ' + suggestion + ' Перед зустріччю погодьте з клубом дату, місце й вартість.';
- result.hidden = false; copy.hidden = false; copy.textContent = 'Скопіювати план';
-});
-form.addEventListener('change', () => { result.hidden = true; copy.hidden = true; });
-copy.addEventListener('click', async () => {
- try { await navigator.clipboard.writeText(result.textContent); copy.textContent = 'План скопійовано'; }
- catch { copy.textContent = 'Виділіть і скопіюйте текст плану вручну'; }
-});
-
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const cardObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {

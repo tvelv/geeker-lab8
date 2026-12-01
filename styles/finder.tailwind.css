@@ -1,0 +1,3 @@
+@tailwind utilities source(none);
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@source inline("bg-[#faf0ff] text-[#502579] dark:bg-[#35244b] dark:text-[#f5deff]");

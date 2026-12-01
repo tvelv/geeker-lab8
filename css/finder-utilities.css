@@ -1,0 +1,2 @@
+/*! tailwindcss v4.1.18 | MIT License | https://tailwindcss.com */
+.bg-\[\#faf0ff\]{background-color:#faf0ff}.text-\[\#502579\]{color:#502579}.dark\:bg-\[\#35244b\]:where([data-theme=dark],[data-theme=dark] *){background-color:#35244b}.dark\:text-\[\#f5deff\]:where([data-theme=dark],[data-theme=dark] *){color:#f5deff}
