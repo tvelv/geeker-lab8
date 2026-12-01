@@ -100,6 +100,26 @@ if ('IntersectionObserver' in window) {
   updateWeather();
 }
 
+const finder = document.getElementById('plan');
+function startFinder() {
+  import('./game-finder.js?v=selfwork').catch(() => {
+    document.getElementById('finder-status').textContent =
+      'Підбір не завантажився. Оновіть сторінку або відкрийте каталог напряму.';
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  const finderObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    finderObserver.disconnect();
+    startFinder();
+  }, { rootMargin: '600px' });
+  finderObserver.observe(finder);
+} else {
+  startFinder();
+}
+
+
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const cardObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {

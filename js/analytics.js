@@ -8,10 +8,18 @@
     return { ...event, url: page.origin + page.pathname };
   });
 
-  window.addEventListener('load', () => {
+  function startAnalytics() {
     const script = document.createElement('script');
     script.src = '/_vercel/insights/script.js';
     script.defer = true;
     document.head.append(script);
+  }
+
+  window.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(startAnalytics, { timeout: 1500 });
+    } else {
+      window.setTimeout(startAnalytics, 0);
+    }
   }, { once: true });
 })();
