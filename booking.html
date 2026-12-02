@@ -27,7 +27,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <script src="js/main.js?v=booking-send" defer></script>
     <script src="js/form-delivery.js?v=email-live" defer></script>
-    <script src="js/booking.js" defer></script>
+    <script src="js/booking.js?v=club-hours" defer></script>
   <link rel="stylesheet" href="css/tailwind.css?v=cards-4"><link rel="stylesheet" href="css/custom-styles.css?v=lab7-ui">
     <link rel="stylesheet" href="css/theme.css?v=motion">
   <link rel="stylesheet" href="css/refinements.css?v=club-look">
@@ -109,7 +109,7 @@
               <legend class="px-2 font-bold text-heading">Ваша зустріч</legend>
               <p class="small text-sm text-muted mb-4">* Обов’язкові поля. Залиште номер, за яким зручно зв’язатися з вами.</p>
               <div class="form-grid grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <label class="grid gap-2 text-sm">Дата *<input name="date" type="date" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="grid gap-2 text-sm">Час за Києвом *<input name="time" type="time" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="grid gap-2 text-sm">Кількість гравців (1–12) *<select name="players" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading">
+                <label class="grid gap-2 text-sm">Дата *<input name="date" type="date" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="grid gap-2 text-sm">Кількість гравців (1–12) *<select name="players" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading">
                     <option value="">Оберіть кількість</option>
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -125,11 +125,17 @@
                     <option value="12">12</option>
                   </select></label><label class="grid gap-2 text-sm">Тривалість зустрічі *<select name="duration" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading">
                     <option value="">Оберіть тривалість</option>
-                    <option>1 година</option>
-                    <option>2 години</option>
-                    <option>3 години</option>
-                    <option>Уточнити з клубом</option>
-                  </select></label><label class="grid gap-2 text-sm">Ваше ім’я *<input name="name" autocomplete="name" minlength="2" maxlength="70" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="grid gap-2 text-sm">Номер телефону *<input name="phone" type="tel" autocomplete="tel" placeholder="+380 …" pattern="\+?[0-9 \(\)\-]{9,24}" maxlength="25" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="field-full sm:col-span-2 grid gap-2 text-sm">Побажання до гри<textarea name="message" maxlength="1000" placeholder="Наприклад: шукаємо кооперативну гру для чотирьох" class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading min-h-32 resize-y"></textarea>
+                    <option data-minutes="60">1 година</option>
+                    <option data-minutes="120">2 години</option>
+                    <option data-minutes="180">3 години</option>
+                    <option data-minutes="60">Уточнити з клубом</option>
+                  </select></label>
+                <label class="grid gap-2 text-sm">Час за Києвом *
+                  <select name="time" required disabled aria-describedby="booking-time-hint" class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading">
+                  <option value="">Оберіть дату й тривалість</option>
+                  </select>
+                  <span id="booking-time-hint" class="text-sm text-muted" role="status">Оберіть дату й тривалість, щоб побачити доступний час.</span>
+                  </label><label class="grid gap-2 text-sm">Ваше ім’я *<input name="name" autocomplete="name" minlength="2" maxlength="70" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="grid gap-2 text-sm">Номер телефону *<input name="phone" type="tel" autocomplete="tel" placeholder="+380 …" pattern="\+?[0-9 \(\)\-]{9,24}" maxlength="25" required class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading"></label><label class="field-full sm:col-span-2 grid gap-2 text-sm">Побажання до гри<textarea name="message" maxlength="1000" placeholder="Наприклад: шукаємо кооперативну гру для чотирьох" class="min-h-12 w-full min-w-0 rounded-lg border border-line bg-canvas p-3 text-heading min-h-32 resize-y"></textarea>
                 </label>
               </div>
             </fieldset>
