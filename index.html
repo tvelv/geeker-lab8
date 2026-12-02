@@ -664,6 +664,56 @@ html { scroll-padding-top: 6.4rem; }
 #budget .budget-card{display:grid;gap:1rem;padding:clamp(1.25rem,4vw,2rem);border:1px solid #654a89;border-radius:1.25rem;background:radial-gradient(ellipse at 95% 0%,#483064,transparent 58%),#211936;box-shadow:0 18px 50px #09061555}
 #budget .budget-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
 #budget .budget-field{display:grid;gap:.45rem;color:#f8f2ff;font-weight:650}
+
+#budget .budget-format-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+#budget .budget-format-help-button {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--color-raised);
+  color: var(--color-heading);
+  line-height: 1;
+  cursor: help;
+}
+
+#budget .budget-format-help-button:is(:hover, [aria-expanded="true"]) {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+#budget .budget-format-help-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+#budget .budget-format-help-panel {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  inline-size: min(22rem, 100%);
+  padding: .85rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: .85rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 10px 28px rgb(14 10 23 / .25);
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+#budget .budget-format-help-panel p + p { margin-block-start: .5rem; }
+
 #budget .budget-field input,#budget .budget-field select{min-height:3rem;padding:.65rem .8rem;border:1px solid #69548d;border-radius:.7rem;background:#19142b;color:#fff9ff;font:inherit}
 #budget :is(input,select):focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
 #budget .budget-snacks{display:flex;align-items:center;gap:.7rem;min-height:3rem;color:#f8f2ff}
@@ -1615,7 +1665,7 @@ main summary {
     <link rel="icon" href="assets/images/geeker-mark.svg" type="image/svg+xml" sizes="any">
     <script src="js/main.js?v=lab12" defer></script>
 <script src="js/landing.js?v=selfwork-4" defer></script>
-<script src="js/budget.js?v=affordable-rates" defer></script>
+<script src="js/budget.js?v=format-help" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
     <script src="js/gallery.js?v=lab12-performance" defer></script>
 
@@ -2017,7 +2067,20 @@ main summary {
 </aside>
 </div>
 </div></section>
-<section id="budget" class="mx-auto w-[calc(100%-2rem)] max-w-[1200px] md:w-[calc(100%-3rem)] py-14 md:py-20" aria-labelledby="budget-title"><p class="mb-3 text-sm text-violet-300">Інтерактивний віджет</p><h2 id="budget-title" class="mb-4 font-heading text-3xl font-bold leading-tight text-heading md:text-4xl">Оцініть бюджет ігрового вечора</h2><p class="mb-6 max-w-3xl">Спробуйте змінити кількість гостей, тривалість і формат. Суми демонстраційні для навчального прикладу й не є цінами клубу.</p><div class="budget-card"><div class="budget-grid"><label class="budget-field" for="budget-guests">Гравці · від 1 до 12<input id="budget-guests" type="number" min="1" max="12" step="1" value="4" required></label><label class="budget-field" for="budget-hours">Тривалість · від 1 до 8 годин<input id="budget-hours" type="number" min="1" max="8" step="1" value="3" required></label><label class="budget-field" for="budget-game">Формат гри<select id="budget-game"><option value="0">Своя гра · 0 грн</option><option value="20">Стандартна · 20 грн</option><option value="35">Преміум · 35 грн</option></select></label></div><label class="budget-snacks"><input id="budget-snacks" type="checkbox"> Додати набір снеків · 30 грн</label><p class="budget-error" id="budget-error" role="status" aria-live="polite"></p><output class="budget-result" id="budget-total" for="budget-guests budget-hours budget-game budget-snacks" aria-label="Орієнтовна сума" aria-live="polite" aria-atomic="true">180 грн</output><p class="mt-3 text-sm text-muted">Формула прикладу: гравці × години × 15 грн + формат гри + снеки.</p></div></section>
+<section id="budget" class="mx-auto w-[calc(100%-2rem)] max-w-[1200px] md:w-[calc(100%-3rem)] py-14 md:py-20" aria-labelledby="budget-title"><p class="mb-3 text-sm text-violet-300">Інтерактивний віджет</p><h2 id="budget-title" class="mb-4 font-heading text-3xl font-bold leading-tight text-heading md:text-4xl">Оцініть бюджет ігрового вечора</h2><p class="mb-6 max-w-3xl">Спробуйте змінити кількість гостей, тривалість і формат. Суми демонстраційні для навчального прикладу й не є цінами клубу.</p><div class="budget-card"><div class="budget-grid"><label class="budget-field" for="budget-guests">Гравці · від 1 до 12<input id="budget-guests" type="number" min="1" max="12" step="1" value="4" required></label><label class="budget-field" for="budget-hours">Тривалість · від 1 до 8 годин<input id="budget-hours" type="number" min="1" max="8" step="1" value="3" required></label><div class="budget-field">
+  <div class="budget-format-heading">
+    <label for="budget-game">Формат гри</label>
+    <div class="budget-format-help">
+      <button class="budget-format-help-button" type="button" aria-label="Пояснення до формату гри" aria-controls="budget-format-explanation" aria-expanded="false">!</button>
+      <div class="budget-format-help-panel" id="budget-format-explanation" hidden>
+        <p><strong>Своя гра.</strong> Ви приносите гру й платите лише за стіл — 15 грн за гравця на годину.</p>
+        <p><strong>Стандартна.</strong> Гра з основної добірки клубу. Разова доплата 20 грн.</p>
+        <p><strong>Преміум.</strong> Гра з дорожчої добірки клубу. Разова доплата 35 грн.</p>
+      </div>
+    </div>
+  </div>
+  <select id="budget-game"><option value="0">Своя гра · 0 грн</option><option value="20">Стандартна · 20 грн</option><option value="35">Преміум · 35 грн</option></select>
+</div></div><label class="budget-snacks"><input id="budget-snacks" type="checkbox"> Додати набір снеків · 30 грн</label><p class="budget-error" id="budget-error" role="status" aria-live="polite"></p><output class="budget-result" id="budget-total" for="budget-guests budget-hours budget-game budget-snacks" aria-label="Орієнтовна сума" aria-live="polite" aria-atomic="true">180 грн</output><p class="mt-3 text-sm text-muted">Формула прикладу: гравці × години × 15 грн + формат гри + снеки.</p></div></section>
 <section id="plan" class="geeker-finder mx-auto w-[calc(100%-2rem)] max-w-[1200px] md:w-[calc(100%-3rem)] py-14 md:py-20" aria-labelledby="plan-title">
   <div class="finder-layout">
     <div>
