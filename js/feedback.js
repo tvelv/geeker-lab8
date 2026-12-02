@@ -15,21 +15,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }],
     [form.elements.email, (value) => value.length <= 254 && emailPattern.test(value)
       && !form.elements.email.validity.typeMismatch ? '' : 'Введіть адресу у форматі name@example.com.'],
-    [form.elements.phone, (value) => phonePattern.test(value)
+    [form.elements.phone, (value) => phonePattern.test(value.replace(/[\s().-]/g, ''))
       ? '' : 'Введіть +380 і ще дев’ять цифр.'],
     [form.elements.message, (value) => value.length >= 10 && value.length <= 1000
       ? '' : 'Напишіть повідомлення від 10 до 1000 символів.'],
     [form.elements.consent, () => form.elements.consent.checked
       ? '' : 'Підтвердьте згоду, щоб надіслати повідомлення.']
   ]);
-
-  function normalizePhone() {
-    const phone = form.elements.phone;
-    const compact = phone.value.trim().replace(/[\s().-]/g, '');
-    if (/^0[0-9]{9}$/.test(compact)) phone.value = '+38' + compact;
-    else if (/^380[0-9]{9}$/.test(compact)) phone.value = '+' + compact;
-    else phone.value = compact;
-  }
 
   function validate(field) {
     const message = validators.get(field)(field.value.trim());
@@ -44,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   for (const field of validators.keys()) {
     field.addEventListener('blur', () => {
-      if (field === form.elements.phone) normalizePhone();
       if (field.value.trim() && (field.type !== 'checkbox' || field.checked)
           || field.hasAttribute('aria-invalid') || field.hasAttribute('data-valid')) validate(field);
     });
@@ -60,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (sending) return;
-    normalizePhone();
     let firstError;
     for (const field of validators.keys()) {
       if (!validate(field)) firstError ??= field;
