@@ -50,6 +50,43 @@
     total.textContent = valid ? money.format(amount) + ' грн' : '—';
   }
 
+  const help = widget.querySelector('.budget-format-help');
+  if (help) {
+    const trigger = help.querySelector('button');
+    const panel = help.querySelector('#budget-format-explanation');
+    let pinned = false;
+
+    function showHelp(open) {
+      panel.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+
+    function dismissHelp() {
+      pinned = false;
+      showHelp(false);
+    }
+
+    help.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') showHelp(true);
+    });
+    help.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !pinned) showHelp(false);
+    });
+    trigger.addEventListener('click', () => {
+      pinned = !pinned;
+      showHelp(pinned);
+    });
+    help.addEventListener('focusout', (event) => {
+      if (!help.contains(event.relatedTarget)) dismissHelp();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!panel.hidden && !help.contains(event.target)) dismissHelp();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hidden) dismissHelp();
+    });
+  }
+
   widget.addEventListener('input', updateEstimate);
   widget.addEventListener('change', updateEstimate);
   updateEstimate();
