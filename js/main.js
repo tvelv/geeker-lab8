@@ -121,3 +121,81 @@ if (videoDialog && typeof videoDialog.showModal === "function" && location.proto
     trigger?.focus();
   });
 }
+
+document.querySelectorAll('#booking-form input[name="phone"], #feedback-form input[name="phone"]').forEach((phone) => {
+  const dialCode = '380';
+  const prefix = '+' + dialCode;
+  const compact = (value) => value.replace(/\D/g, '');
+  const fullPhone = /^\+380[0-9]{9}$/;
+  phone.inputMode = 'tel';
+  phone.placeholder = '+380 (50) 123-45-67';
+  phone.pattern = String.raw`\+380 \([0-9]{2}\) [0-9]{3}-[0-9]{2}-[0-9]{2}`;
+  phone.title = 'Наприклад, +380 (50) 123-45-67';
+
+  function applyMask() {
+    const raw = phone.value;
+    const digits = compact(raw);
+    const explicitCountry = raw.trimStart().startsWith('+');
+    if (explicitCountry && !digits.startsWith(dialCode)) {
+      if (phone.value !== '+' + digits) phone.value = '+' + digits;
+      return;
+    }
+    const prefixLength = digits.startsWith(dialCode) ? 3 : Number(digits.startsWith('0'));
+    const local = digits.slice(prefixLength);
+    if (local.length > 9) return;
+    let formatted = digits ? prefix : '';
+    if (local) formatted += ' (' + local.slice(0, 2);
+    if (local.length > 2) formatted += ') ' + local.slice(2, 5);
+    if (local.length > 5) formatted += '-' + local.slice(5, 7);
+    if (local.length > 7) formatted += '-' + local.slice(7);
+    if (raw === formatted) return;
+
+    const caret = phone.selectionStart ?? raw.length;
+    phone.value = formatted;
+    if (document.activeElement !== phone) return;
+    if (caret === raw.length) {
+      phone.setSelectionRange(formatted.length, formatted.length);
+      return;
+    }
+    const localBeforeCaret = Math.max(0, compact(raw.slice(0, caret)).length - prefixLength);
+    let position = prefix.length;
+    for (let remaining = localBeforeCaret; remaining > 0 && position < formatted.length;) {
+      if (/[0-9]/.test(formatted[position])) remaining--;
+      position++;
+    }
+    phone.setSelectionRange(position, position);
+  }
+
+  phone.addEventListener('beforeinput', (event) => {
+    const backward = event.inputType === 'deleteContentBackward';
+    if (!backward && event.inputType !== 'deleteContentForward') return;
+    const caret = phone.selectionStart;
+    const value = phone.value;
+    if (!value.startsWith(prefix) || caret === null || caret !== phone.selectionEnd) return;
+    if (value === prefix && backward && caret === prefix.length) {
+      event.preventDefault();
+      phone.value = '';
+    } else {
+      const step = backward ? -1 : 1;
+      let index = backward ? caret - 1 : caret;
+      if (index < prefix.length) {
+        event.preventDefault();
+        return;
+      }
+      if (!value[index] || /[0-9]/.test(value[index])) return;
+      while (index >= prefix.length && value[index] && /[^0-9]/.test(value[index])) index += step;
+      if (index < prefix.length || !value[index]) return;
+      event.preventDefault();
+      phone.setRangeText('', index, index + 1, 'end');
+    }
+    phone.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
+  phone.addEventListener('input', applyMask);
+  phone.addEventListener('change', applyMask);
+  phone.form.addEventListener('formdata', ({ formData }) => {
+    const value = '+' + compact(formData.get('phone') || '');
+    if (fullPhone.test(value)) formData.set('phone', value);
+  });
+  applyMask();
+});
